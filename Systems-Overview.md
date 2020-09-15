@@ -1,0 +1,9 @@
+To avoid the problem of choosing a class to house a specific function, most of the functions are just floating in global namespace. Exceptions are utility functions, such as `[]` operator override and a large part of the widgets system, since widgets make heavy use of virtual functions.
+
+### Code structure
+
+Good place to start understanding how functions are organized is the top of the [systems.cpp](https://github.com/DanilaFoxPro/Unotu/blob/master/code/systems/systems.cpp) file. There are two top-most functions, `setup()` and `cycle()`. `setup()` gets called once when the program is launched, and `cycle()` is called every frame. The next layer contains the stages. For example `cycle()` has `cycle_window()`, `cycle_input()`, `cycle_interface()`, and `cycle_render()`. Those in turn, usually call some 'worker' function. Those are functions of a yet lower level, that are all sorted into appropriately named files in the `code/workers` directory, to avoid cluttering up the `systems.cpp` file. Worker functions usually don't have any input parameters, and call re-usable 'utility' functions. Utility functions are yet lower layer, they're all contained inside `code/utility` folder.
+
+### So where is the data?
+
+All data is contained within 'entities' classes. Top-most of those are `ent_application` and `ent_window_manager`, which are instanced as `TheApplication` and `TheWindowManager` respectively. `ent_window_manager` contains a vector of `ent_window`s, each `ent_window` contains `ent_tab`, each `ent_tab` contains a vector of `ent_widget` (shared) pointers and each `ent_widget` can in turn have more `ent_widget` children.
