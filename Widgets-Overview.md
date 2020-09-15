@@ -9,7 +9,7 @@ State booleans are `bool`s like `bKeyboardFocused`, and options are `bool`s like
 
 ## Virtual Functions 
 ### The Important Ones
-`OnRefresh()` is called each frame on 'invalid' wigets. Those are the widgets that have any 'invalidation flags' set (see [ValidityState](https://github.com/DanilaFoxPro/Unotu/blob/master/code/entities/widgets/widget.h#L27) enum). Normally `widget` validity flags are cleared after a call `OnRefresh()` but that can be controlled via `bValidateOnRefresh` widget option.
+`OnRefresh()` is called each frame on 'invalid' wigets. Those are the widgets that have any 'invalidation flags' set (see [ValidityState](https://github.com/DanilaFoxPro/Unotu/blob/master/code/entities/widgets/widget.h#L27) enum). Normally `widget` validity flags are cleared after a call to `OnRefresh()` but that can be controlled via `bValidateOnRefresh` widget option.
 
 `OnDraw()` is called every time the widget is expected to draw its geometry.
 
