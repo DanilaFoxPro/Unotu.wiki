@@ -6,4 +6,4 @@ Good place to start understanding how functions are organized is the top of the 
 
 ### So where is the data?
 
-All data is contained within 'entities' classes. Top-most of those are `ent_application` and `ent_window_manager`, which are instanced as `TheApplication` and `TheWindowManager` respectively. `ent_window_manager` contains a vector of `ent_window`s, each `ent_window` contains `ent_tab`, each `ent_tab` contains a vector of `ent_widget` (shared) pointers and each `ent_widget` can in turn have more `ent_widget` children.
+All data is contained within 'entities' classes. Top-most of those are `ent_application` and `ent_window_manager`, which are instanced as `TheApplication` and `TheWindowManager` respectively. `ent_window_manager` contains a vector of `ent_window`s, each `ent_window` contains `ent_tab`, each `ent_tab` contains a vector of `widget` (shared) pointers and each `widget` can in turn have more `widget` children.
