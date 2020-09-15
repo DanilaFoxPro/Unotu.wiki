@@ -1,4 +1,4 @@
-To avoid the problem of choosing a class to house a specific function, most of the functions are just floating in global namespace. Exceptions are utility functions, such as `[]` operator override, and a large part of the widgets system, since widgets make heavy use of virtual functions.
+To avoid the problem of choosing a class to house a specific function, most of the functions are just floating in global namespace. Exceptions are utility functions, such as `[]` operator override, and a large part of the [widget system](Widgets-Overview), since widgets make heavy use of virtual functions.
 
 ### Code structure
 
