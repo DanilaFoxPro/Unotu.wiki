@@ -1,4 +1,4 @@
-To avoid the problem of choosing a class to house a specific function, most of the functions are just floating in global namespace. Exceptions are utility functions, such as `[]` operator override, and a large part of the [widget system](Widgets-Overview), since widgets make heavy use of virtual functions.
+A lot of functions are just floating in a global namespace. That's because for a lot of functions I want to focus on the function rather than the object it's operating upon. So for creating a window, you just have `CreateWindow(params)`, not `TheWindowManager.CreateWindow(params)`. Member functions are still used, especially virtual functions in [widget system](Widgets-Overview).
 
 ### Code structure
 
