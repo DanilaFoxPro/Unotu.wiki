@@ -1,9 +1,0 @@
-A lot of functions are just floating in a global namespace. That's because for a lot of functions I want to focus on the function rather than the object it's operating upon. So for creating a window, you just have `CreateWindow(params)`, not `TheWindowManager.CreateWindow(params)`. Member functions are still used, especially virtual functions in [widget system](Widgets-Overview).
-
-### Code structure
-
-Good place to start understanding how functions are organized is the top of the [systems.cpp](https://github.com/DanilaFoxPro/Unotu/blob/master/code/systems/systems.cpp) file. There are two top-most functions, `setup()` and `cycle()`. `setup()` gets called once when the program is launched, and `cycle()` is called every frame. The next layer contains the stages. For example `cycle()` has `cycle_window()`, `cycle_input()`, `cycle_interface()`, and `cycle_render()`. Those in turn, usually call some 'worker' function. Those are functions of a yet lower level, that are all sorted into appropriately named files in the `code/workers` directory, to avoid cluttering up the `systems.cpp` file. Worker functions usually don't have any input parameters, and call re-usable 'utility' functions. Utility functions are yet of a lower layer, they're all contained inside `code/utility` folder.
-
-### So where is the data?
-
-All data is contained within 'entities' classes. Top-most of those are `ent_application` and `ent_window_manager`, which are instanced as `TheApplication` and `TheWindowManager` respectively. `ent_window_manager` contains a vector of `ent_window`s, each `ent_window` contains `ent_tab`, each `ent_tab` contains a vector of `widget` (shared) pointers and each `widget` can in turn have more `widget` children.
