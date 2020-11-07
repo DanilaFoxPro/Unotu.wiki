@@ -1,1 +1,1 @@
-Good place to start: [Systems Overview](Systems-Overview).
+This wiki contained some information about widgets before, but it was migrated to [UnotUI wiki](https://github.com/DanilaFoxPro/UnotUI/wiki).
